@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yes or No?</title>
+  <style>
+    .box{
+      text-align: center;
+      height: 500px;
+      width: 500px;
+      padding: 10px;    
+      margin: auto;
+      border: 2px solid black;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #Yes{
+      position: absolute;
+      top: 90px;
+      left: 150px;
+      padding: 12px 25px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 1010;
+      font-family: 'Arial Black', Gadget, sans-serif;
+      font-weight: bold;
+    }
+
+    #No{
+      position: absolute;
+      top: 90px;
+      left: 300px;
+      padding: 12px 25px;
+      background: #cc3366;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 1000;
+      font-family: 'Arial Black', Gadget, sans-serif;
+      font-weight: bold;
+    }
+
+    #cat{
+      position: absolute;
+      left: 0;
+      top: 90px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #audioBtn{
+      display: none;
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 25px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'Arial Black', Gadget, sans-serif;
+    }
+
+    h1{
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      color: #000;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Can we hangout virtually?</h1>
+
+    <button id="Yes">YES</button>
+    <button id="No">NO</button>
+
+    <img id="cat" src="kityyyy.gif" width="500" height="400">
+
+    <audio id="yayAudio">
+      <source src="loveis.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="audioBtn">▶ Play Love Is</button>
+  </div>
+
+<script>
+const box = document.querySelector(".box");
+const noBtn = document.getElementById("No");
+const yesBtn = document.getElementById("Yes");
+const audio = document.getElementById("yayAudio");
+const audioBtn = document.getElementById("audioBtn");
+
+// NO button runs away
+noBtn.addEventListener("mouseover", () => {
+  const maxX = box.clientWidth - noBtn.offsetWidth;
+  const maxY = box.clientHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+});
+
+// YES button behavior
+yesBtn.addEventListener("click", () => {
+  alert("YEEEEEEEEEEEEEEEEY!!! This is just a trial run of the code, but thank you anyway!");
+  audioBtn.style.display = "block";
+});
+
+// Play / Pause toggle
+audioBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play();
+    audioBtn.textContent = "⏸ Pause Music";
+  } else {
+    audio.pause();
+    audioBtn.textContent = "▶ Play Music";
+  }
+});
+</script>
+</body>
+</html>
